@@ -167,7 +167,7 @@ function CaseStudyPage({ cs, onClose }) {
         </button>
       </div>
 
-      <div style={{ maxWidth: 860, margin: "0 auto", padding: "48px 24px 80px" }}>
+      <div className="cs-page-content" style={{ maxWidth: 860, margin: "0 auto", padding: "48px 24px 80px" }}>
         {/* Tag */}
         <div style={{
           display: "inline-block",
@@ -199,6 +199,7 @@ function CaseStudyPage({ cs, onClose }) {
           <img
             src={COVER_IMAGES[cs.id]}
             alt={cs.title}
+            className="cs-cover-img"
             style={{ width: "100%", height: 420, objectFit: "cover", display: "block" }}
           />
         </div>
@@ -311,7 +312,7 @@ function Navbar({ activeSection }) {
         height: 64,
       }}>
         <span style={{ color: "#fff", fontSize: 22, fontWeight: 700, letterSpacing: 1 }}>
-          SMIT<span style={{ color: ACCENT }}>.</span>
+          Portfolio<span style={{ color: ACCENT }}>.</span>
         </span>
 
         <div style={{ display: "flex", alignItems: "center", gap: 32 }} className="desktop-nav">
@@ -323,15 +324,25 @@ function Navbar({ activeSection }) {
               fontFamily: "inherit",
             }}>{l.label}</button>
           ))}
-          <a
-            href="/Divya_sharma.pdf"
-            download
-            style={{
-              background: ACCENT, color: BG, border: "none", cursor: "pointer",
-              padding: "8px 20px", borderRadius: 40, fontSize: 14, fontWeight: 700,
-              textDecoration: "none", whiteSpace: "nowrap",
-            }}
-          >Download Resume</a>
+<a
+  href="https://drive.google.com/file/d/1XSe40dRNCK3gDdePN6NVc3LwinhKdnf5/view?usp=sharing"
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    background: ACCENT,
+    color: BG,
+    border: "none",
+    cursor: "pointer",
+    padding: "8px 20px",
+    borderRadius: 40,
+    fontSize: 14,
+    fontWeight: 700,
+    textDecoration: "none",
+    whiteSpace: "nowrap",
+  }}
+>
+  Download Resume
+</a>
         </div>
 
         <button onClick={() => setMenuOpen(!menuOpen)} className="hamburger" style={{
@@ -353,15 +364,23 @@ function Navbar({ activeSection }) {
               textAlign: "left", fontFamily: "inherit",
             }}>{l.label}</button>
           ))}
-          <a
-            href="/Divya_sharma.pdf"
-            download
-            style={{
-              background: ACCENT, color: BG, padding: "10px 20px",
-              borderRadius: 40, fontSize: 14, fontWeight: 700,
-              textDecoration: "none", textAlign: "center",
-            }}
-          >Download Resume</a>
+<a
+  href="https://drive.google.com/file/d/1XSe40dRNCK3gDdePN6NVc3LwinhKdnf5/view?usp=sharing"
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    background: ACCENT,
+    color: BG,
+    padding: "10px 20px",
+    borderRadius: 40,
+    fontSize: 14,
+    fontWeight: 700,
+    textDecoration: "none",
+    textAlign: "center",
+  }}
+>
+  Download Resume
+</a>
         </div>
       )}
     </nav>
@@ -375,7 +394,7 @@ function Hero() {
   const scrollToWork = () => document.querySelector("#casestudy")?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <section id="hero" style={{
+    <section id="hero" className="hero-section" style={{
       minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center",
       background: BG, position: "relative", overflow: "hidden", padding: "80px 24px 60px",
     }}>
@@ -414,7 +433,7 @@ function Hero() {
           Specializing in user-centered design, intuitive interfaces, and meaningful digital experiences.
         </p>
 
-        <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
+        <div className="hero-buttons" style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
           <button onClick={scrollToWork} style={{
             background: "#fff", color: BG, border: "none", cursor: "pointer",
             padding: "14px 32px", borderRadius: 40, fontSize: 16, fontWeight: 700,
@@ -425,18 +444,34 @@ function Hero() {
           >
             See My Work
           </button>
-          <a href="/Divya_sharma.pdf" download style={{
-            background: "transparent", color: ACCENT,
-            border: `1.5px solid ${ACCENT}`, cursor: "pointer",
-            padding: "14px 32px", borderRadius: 40, fontSize: 16, fontWeight: 700,
-            textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8,
-            transition: "background 0.2s",
-          }}
-            onMouseEnter={e => { e.currentTarget.style.background = "rgba(235,255,87,0.1)"; }}
-            onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}
-          >
-            Download Resume
-          </a>
+<a
+  href="https://drive.google.com/file/d/1XSe40dRNCK3gDdePN6NVc3LwinhKdnf5/view?usp=sharing"
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    background: "transparent",
+    color: ACCENT,
+    border: `1.5px solid ${ACCENT}`,
+    cursor: "pointer",
+    padding: "14px 32px",
+    borderRadius: 40,
+    fontSize: 16,
+    fontWeight: 700,
+    textDecoration: "none",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 8,
+    transition: "background 0.2s",
+  }}
+  onMouseEnter={e => {
+    e.currentTarget.style.background = "rgba(235,255,87,0.1)";
+  }}
+  onMouseLeave={e => {
+    e.currentTarget.style.background = "transparent";
+  }}
+>
+  Download Resume
+</a>
         </div>
       </div>
     </section>
@@ -448,14 +483,14 @@ function Hero() {
 ───────────────────────────────────────── */
 function About() {
   return (
-    <section id="about" style={{ background: "#111113", padding: "100px 24px" }}>
+    <section id="about" className="about-section" style={{ background: "#111113", padding: "100px 24px" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 20 }}>
           <span style={{ color: ACCENT, fontSize: 18 }}>★</span>
           <span style={{ color: "rgba(255,255,255,0.6)", fontSize: 14, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase" }}>About Me</span>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 60, alignItems: "center" }}>
+        <div className="about-grid">
           <div>
             <h2 style={{
               color: "#fff", fontSize: "clamp(28px, 4vw, 54px)", fontWeight: 700,
@@ -473,7 +508,7 @@ function About() {
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+          <div className="about-skills-grid">
             {[
               ["USER RESEARCH", "Understanding user needs to create meaningful experiences."],
               ["SAAS & MOBILE UX", "Designing scalable dashboards and mobile-first interfaces."],
@@ -496,121 +531,85 @@ function About() {
 }
 
 /* ─────────────────────────────────────────
-   CASE STUDIES — horizontal scroll
+   CASE STUDIES — masonry-style grid
 ───────────────────────────────────────── */
 function CaseStudies() {
   const [activePage, setActivePage] = useState(null);
-  const scrollRef = useRef(null);
 
   return (
-    <section id="casestudy" style={{ background: BG, padding: "100px 0" }}>
+    <section id="casestudy" style={{ background: "#000", padding: "100px 0 80px" }}>
       {activePage && <CaseStudyPage cs={activePage} onClose={() => setActivePage(null)} />}
 
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 24px" }}>
-        {/* Section header — left aligned */}
-        <div style={{ marginBottom: 48 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-            <span style={{ color: ACCENT }}>★</span>
-            <span style={{ color: "rgba(255,255,255,0.6)", fontSize: 14, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase" }}>Case Studies</span>
-          </div>
-          <h2 style={{
-            color: "#fff", fontSize: "clamp(28px, 4vw, 52px)",
-            fontWeight: 700, margin: "0 0 8px", lineHeight: 1.15,
-          }}>
-            I promise,<br />I can Design!{" "}
-            <span role="img" aria-label="face">🤩</span>
-          </h2>
+      {/* Section header */}
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 32px 56px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
+          <span style={{ color: ACCENT }}>★</span>
+          <span style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase" }}>Case Studies</span>
         </div>
+        <h2 style={{
+          color: "#fff", fontSize: "clamp(28px, 4vw, 52px)",
+          fontWeight: 700, margin: 0, lineHeight: 1.1,
+        }}>
+          Projects
+        </h2>
       </div>
 
-      {/* Horizontal scroll row */}
-      <div
-        ref={scrollRef}
-        style={{
-          display: "flex", gap: 20,
-          overflowX: "auto", overflowY: "visible",
-          padding: "0 24px 20px",
-          scrollSnapType: "x mandatory",
-          WebkitOverflowScrolling: "touch",
-          scrollbarWidth: "none",
-          msOverflowStyle: "none",
-          maxWidth: "100%",
-          boxSizing: "border-box",
-        }}
-        className="hide-scrollbar"
+      {/* Grid */}
+      <div style={{
+        maxWidth: 1200, margin: "0 auto", padding: "0 32px",
+        display: "grid",
+        gridTemplateColumns: "repeat(3, fr)",
+        gap: "12px",
+      }}
+        className="cs-grid"
       >
-        {CASE_STUDIES.map(cs => (
+        {CASE_STUDIES.map((cs, idx) => (
           <button
             key={cs.id}
             onClick={() => setActivePage(cs)}
+            className="cs-grid-item"
             style={{
-              flex: "0 0 340px",
-              height: 420,
-              borderRadius: 24,
-              overflow: "hidden",
-              border: `1px solid ${BORDER}`,
-              cursor: "pointer",
-              background: "none",
-              padding: 0,
-              scrollSnapAlign: "start",
-              position: "relative",
-              transition: "transform 0.25s, border-color 0.25s",
+              background: "none", border: "none", padding: 0,
+              cursor: "pointer", textAlign: "left",
               fontFamily: "inherit",
               display: "block",
             }}
-            onMouseEnter={e => {
-              e.currentTarget.style.transform = "translateY(-6px)";
-              e.currentTarget.style.borderColor = "rgba(235,255,87,0.45)";
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.transform = "";
-              e.currentTarget.style.borderColor = BORDER;
-            }}
           >
-            {/* Cover image — fills most of card */}
-            <img
-              src={COVER_IMAGES[cs.id]}
-              alt={cs.title}
-              style={{
+            {/* Image block */}
+            <div style={{
+              position: "relative", overflow: "hidden",
+              aspectRatio: "4/3",
+              background: idx === 0 ? "#0f0f0f" : "#1a1a1a",
+            }}
+              className="cs-grid-img-wrap"
+            >
+              <img
+                src={COVER_IMAGES[cs.id]}
+                alt={cs.title}
+                style={{
+                  width: "100%", height: "100%",
+                  objectFit: "cover", display: "block",
+                  transition: "transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94)",
+                }}
+                className="cs-grid-img"
+              />
+              {/* Subtle dark overlay on hover via CSS */}
+              <div className="cs-grid-overlay" style={{
                 position: "absolute", inset: 0,
-                width: "100%", height: "100%",
-                objectFit: "cover",
-                display: "block",
-              }}
-            />
+                background: "rgba(0,0,0,0)",
+                transition: "background 0.3s",
+              }} />
+            </div>
 
-            {/* Gradient overlay */}
-            <div style={{
-              position: "absolute", inset: 0,
-              background: "linear-gradient(to bottom, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.85) 100%)",
-            }} />
-
-            {/* Text at bottom-left */}
-            <div style={{
-              position: "absolute", bottom: 0, left: 0, right: 0,
-              padding: "24px",
-              textAlign: "left",
-            }}>
+            {/* Text below image */}
+            <div style={{ padding: "16px 4px 32px" }}>
               <div style={{
-                display: "inline-block",
-                background: "rgba(235,255,87,0.15)",
-                border: `1px solid rgba(235,255,87,0.3)`,
-                borderRadius: 20, padding: "3px 12px",
-                fontSize: 11, color: ACCENT, fontWeight: 700,
-                letterSpacing: 0.5, marginBottom: 10,
+                color: "#fff", fontSize: 15, fontWeight: 600,
+                marginBottom: 4, lineHeight: 1.3,
+              }}>{cs.title}</div>
+              <div style={{
+                color: "rgba(255,255,255,0.4)", fontSize: 13, fontWeight: 400,
               }}>{cs.tag}</div>
-
-              <h3 style={{
-                color: "#fff", fontSize: 18, fontWeight: 700,
-                margin: "0 0 8px", lineHeight: 1.3,
-                textShadow: "0 1px 4px rgba(0,0,0,0.5)",
-              }}>{cs.title}</h3>
-
-              <p style={{
-                color: "rgba(255,255,255,0.7)", fontSize: 13,
-                lineHeight: 1.6, margin: 0,
-                textShadow: "0 1px 3px rgba(0,0,0,0.5)",
-              }}>{cs.desc}</p>
             </div>
           </button>
         ))}
@@ -624,7 +623,7 @@ function CaseStudies() {
 ───────────────────────────────────────── */
 function Process() {
   return (
-    <section id="process" style={{ background: "#f5f4ef", padding: "100px 24px" }}>
+    <section id="process" className="process-section" style={{ background: "#f5f4ef", padding: "100px 24px" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <div style={{ marginBottom: 60 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 20 }}>
@@ -640,7 +639,7 @@ function Process() {
           </h2>
         </div>
 
-        <div style={{
+        <div className="process-card" style={{
           background: "#fff", borderRadius: 24,
           border: "1px solid rgba(0,0,0,0.08)", padding: "40px",
         }}>
@@ -648,11 +647,7 @@ function Process() {
             Common Steps for Most Projects
           </h3>
 
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-            gap: 40,
-          }}>
+          <div className="process-grid">
             {PROCESS_STEPS.map((step, i) => (
               <div key={i}>
                 <div style={{
@@ -707,19 +702,9 @@ function Process() {
    CONTACT
 ───────────────────────────────────────── */
 function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
-
-  const handleSubmit = () => {
-    if (form.name && form.email && form.message) {
-      setSent(true);
-      setTimeout(() => setSent(false), 3000);
-      setForm({ name: "", email: "", message: "" });
-    }
-  };
 
   return (
-    <footer id="contact" style={{ background: "#1a1a1a", padding: "80px 24px 40px" }}>
+    <footer id="contact" className="contact-section" style={{ background: "#1a1a1a", padding: "80px 24px 40px" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 60, marginBottom: 60 }}>
           <div>
@@ -734,80 +719,85 @@ function Contact() {
             </p>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {sent && (
-              <div style={{
-                background: "rgba(235,255,87,0.15)", border: `1px solid rgba(235,255,87,0.4)`,
-                borderRadius: 12, padding: "12px 20px", color: ACCENT, fontSize: 14, fontWeight: 600,
-              }}>
-                ✓ Message sent! I'll get back to you soon.
-              </div>
-            )}
-
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-              <input
-                placeholder="Full Name"
-                value={form.name}
-                onChange={e => setForm({ ...form, name: e.target.value })}
-                style={{
-                  background: "#252525", border: `1px solid rgba(255,255,255,0.1)`,
-                  borderRadius: 30, padding: "14px 20px", color: "#fff",
-                  fontSize: 15, outline: "none", fontFamily: "inherit",
-                }}
-                onFocus={e => e.target.style.borderColor = "rgba(235,255,87,0.5)"}
-                onBlur={e => e.target.style.borderColor = "rgba(255,255,255,0.1)"}
-              />
-              <input
-                placeholder="Email"
-                value={form.email}
-                onChange={e => setForm({ ...form, email: e.target.value })}
-                style={{
-                  background: "#252525", border: `1px solid rgba(255,255,255,0.1)`,
-                  borderRadius: 30, padding: "14px 20px", color: "#fff",
-                  fontSize: 15, outline: "none", fontFamily: "inherit",
-                }}
-                onFocus={e => e.target.style.borderColor = "rgba(235,255,87,0.5)"}
-                onBlur={e => e.target.style.borderColor = "rgba(255,255,255,0.1)"}
-              />
-            </div>
-
-            <textarea
-              placeholder="Message"
-              value={form.message}
-              onChange={e => setForm({ ...form, message: e.target.value })}
-              rows={5}
-              style={{
-                background: "#252525", border: `1px solid rgba(255,255,255,0.1)`,
-                borderRadius: 20, padding: "16px 20px", color: "#fff",
-                fontSize: 15, outline: "none", fontFamily: "inherit",
-                resize: "vertical",
-              }}
-              onFocus={e => e.target.style.borderColor = "rgba(235,255,87,0.5)"}
-              onBlur={e => e.target.style.borderColor = "rgba(255,255,255,0.1)"}
-            />
-
-            <button onClick={handleSubmit} style={{
-              background: ACCENT, color: BG, border: "none",
-              borderRadius: 40, padding: "14px 32px", fontSize: 16,
-              fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
-              alignSelf: "flex-start",
+          <div style={{ display: "flex", flexDirection: "column", gap: 20, justifyContent: "center" }}>
+            {/* Email */}
+            <a href="mailto:divya.rs098@gmail.com" style={{
+              display: "flex", alignItems: "center", gap: 20,
+              background: "#252525", border: `1px solid rgba(255,255,255,0.1)`,
+              borderRadius: 20, padding: "24px 28px",
+              textDecoration: "none",
+              transition: "border-color 0.2s, background 0.2s",
             }}
-              onMouseEnter={e => e.target.style.transform = "scale(1.03)"}
-              onMouseLeave={e => e.target.style.transform = ""}
+              onMouseEnter={e => {
+                e.currentTarget.style.borderColor = "rgba(235,255,87,0.5)";
+                e.currentTarget.style.background = "#2e2e2e";
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
+                e.currentTarget.style.background = "#252525";
+              }}
             >
-              Submit →
-            </button>
+              <div style={{
+                width: 48, height: 48, borderRadius: 14,
+                background: "rgba(235,255,87,0.1)", border: `1px solid rgba(235,255,87,0.25)`,
+                display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+              }}>
+                <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="16" rx="3" stroke={ACCENT} strokeWidth="1.6"/>
+                  <path d="M2 8l10 6 10-6" stroke={ACCENT} strokeWidth="1.6" strokeLinecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div style={{ color: "rgba(255,255,255,0.4)", fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 4 }}>Email</div>
+                <div style={{ color: "#fff", fontSize: 16, fontWeight: 600 }}>divya.rs098@gmail.com</div>
+              </div>
+              <div style={{ marginLeft: "auto", color: ACCENT, fontSize: 20 }}>↗</div>
+            </a>
+
+            {/* Phone */}
+            <a href="tel:+919667783060" style={{
+              display: "flex", alignItems: "center", gap: 20,
+              background: "#252525", border: `1px solid rgba(255,255,255,0.1)`,
+              borderRadius: 20, padding: "24px 28px",
+              textDecoration: "none",
+              transition: "border-color 0.2s, background 0.2s",
+            }}
+              onMouseEnter={e => {
+                e.currentTarget.style.borderColor = "rgba(235,255,87,0.5)";
+                e.currentTarget.style.background = "#2e2e2e";
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
+                e.currentTarget.style.background = "#252525";
+              }}
+            >
+              <div style={{
+                width: 48, height: 48, borderRadius: 14,
+                background: "rgba(235,255,87,0.1)", border: `1px solid rgba(235,255,87,0.25)`,
+                display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+              }}>
+                <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+                  <path d="M6.5 2h11A1.5 1.5 0 0 1 19 3.5v17a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20.5v-17A1.5 1.5 0 0 1 6.5 2Z" stroke={ACCENT} strokeWidth="1.6"/>
+                  <circle cx="12" cy="19" r="1" fill={ACCENT}/>
+                </svg>
+              </div>
+              <div>
+                <div style={{ color: "rgba(255,255,255,0.4)", fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 4 }}>Phone</div>
+                <div style={{ color: "#fff", fontSize: 16, fontWeight: 600 }}>+91 9667783060</div>
+              </div>
+              <div style={{ marginLeft: "auto", color: ACCENT, fontSize: 20 }}>↗</div>
+            </a>
           </div>
         </div>
 
-        <div style={{
+        {/* <div className="contact-footer-row" style={{
           borderTop: `1px solid rgba(255,255,255,0.1)`,
           paddingTop: 32,
           display: "flex", flexWrap: "wrap",
           alignItems: "center", justifyContent: "space-between", gap: 16,
         }}>
           <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 14 }}>
-            2024 © SMIT. All rights reserved
+            2026 @ Portfolio. All rights reserved
           </span>
           <div style={{ display: "flex", gap: 24 }}>
             {["About Me", "My Work", "Contact Me"].map(l => (
@@ -834,7 +824,7 @@ function Contact() {
               </span>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
     </footer>
   );
@@ -863,13 +853,95 @@ export default function App() {
   return (
     <div style={{ fontFamily: "'Inter', 'Helvetica Neue', sans-serif", background: BG }}>
       <style>{`
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
+        body { overflow-x: hidden; }
         ::placeholder { color: rgba(255,255,255,0.3) !important; }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
+
+        /* ── Desktop nav / hamburger ── */
         @media (max-width: 640px) {
           .desktop-nav { display: none !important; }
           .hamburger { display: flex !important; }
+        }
+
+        /* ── About grid: stack on mobile ── */
+        .about-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 60px;
+          align-items: center;
+        }
+        .about-skills-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+        @media (max-width: 640px) {
+          .about-grid { gap: 36px; }
+          .about-skills-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+        }
+
+        /* ── Case study grid ── */
+        .cs-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .cs-grid-item:hover .cs-grid-img {
+          transform: scale(1.04);
+        }
+        .cs-grid-item:hover .cs-grid-overlay {
+          background: rgba(0,0,0,0.18) !important;
+        }
+        .cs-grid-item:hover .cs-grid-img-wrap {
+          outline: 2px solid rgba(235,255,87,0.35);
+          outline-offset: -2px;
+        }
+        @media (max-width: 768px) {
+          .cs-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        @media (max-width: 480px) {
+          .cs-grid { grid-template-columns: 1fr !important; padding: 0 16px !important; }
+        }
+
+        /* ── Case study page: full-page detail ── */
+        .cs-page-content { padding: 40px 20px 80px; }
+        .cs-cover-img { height: 420px; }
+        @media (max-width: 640px) {
+          .cs-page-content { padding: 28px 16px 60px; }
+          .cs-cover-img { height: 220px !important; }
+          .cs-page-content h1 { font-size: 24px !important; }
+          .cs-page-content p { font-size: 15px !important; }
+        }
+
+        /* ── Process grid: 2 cols on mobile ── */
+        .process-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 40px;
+        }
+        @media (max-width: 480px) {
+          .process-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+          .process-section { padding: 60px 16px !important; }
+          .process-card { padding: 24px 16px !important; }
+        }
+
+        /* ── Contact: stack name/email inputs on mobile ── */
+        .contact-inputs-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        @media (max-width: 480px) {
+          .contact-inputs-row { grid-template-columns: 1fr; }
+          .contact-section { padding: 60px 16px 32px !important; }
+          .contact-footer-row { flex-direction: column; gap: 12px; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+          .hero-section { padding: 100px 16px 60px !important; }
+          .hero-buttons { flex-direction: column; align-items: center; }
+          .hero-buttons a, .hero-buttons button { width: 100%; justify-content: center; text-align: center; }
+          .about-section { padding: 60px 16px !important; }
         }
       `}</style>
       <Navbar activeSection={activeSection} />
